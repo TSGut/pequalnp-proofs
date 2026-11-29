@@ -3,6 +3,8 @@ import PEqualNP.Defs
 
 namespace PEqualNP.Outside.L_lib_3352
 
+/-! Walk down the address tree, cut the port groups into bins, then mix colourings. -/
+
 def Dbl : List ℕ → Prop
   | [] => True
   | g :: l => g ≤ max 1 l.sum ∧ Dbl l
