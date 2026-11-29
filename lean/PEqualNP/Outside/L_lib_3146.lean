@@ -1,7 +1,7 @@
 import Mathlib
 import PEqualNP.Defs
 
-namespace PEqualNP.Outside.L_lib_3146_aux
+namespace PEqualNP.Outside.L_lib_3146
 
 namespace Lib3146
 
@@ -1577,7 +1577,7 @@ theorem count_eq (C : Circuit) (op : GateOp) :
 
 end Lib3146
 
-end PEqualNP.Outside.L_lib_3146_aux
+end PEqualNP.Outside.L_lib_3146
 
 theorem PEqualNP.Outside.L_lib_3146 : (∀ m : Nat, 2 ≤ m →
   let realizes := fun (C : PEqualNP.CircuitLowerBounds.Circuit) =>
@@ -1599,18 +1599,18 @@ theorem PEqualNP.Outside.L_lib_3146 : (∀ m : Nat, 2 ≤ m →
     3*m-2 + PEqualNP.NotBracket.notCount C ≤ C.size) := by
   intro m hm
   dsimp only
-  refine ⟨⟨PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ m,
-    ⟨PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ_fan m,
-      PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ_rb m,
+  refine ⟨⟨PEqualNP.Outside.L_lib_3146.Lib3146.circ m,
+    ⟨PEqualNP.Outside.L_lib_3146.Lib3146.circ_fan m,
+      PEqualNP.Outside.L_lib_3146.Lib3146.circ_rb m,
       ⟨⟨2*m+2+(m+(m-2)), by
-          show _ < 2*m+2+(PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ m).gates.length
-          rw [PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ_size]; omega⟩,
+          show _ < 2*m+2+(PEqualNP.Outside.L_lib_3146.Lib3146.circ m).gates.length
+          rw [PEqualNP.Outside.L_lib_3146.Lib3146.circ_size]; omega⟩,
         ⟨2*m+2+(m+(m-1)+(m-2)), by
-          show _ < 2*m+2+(PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ m).gates.length
-          rw [PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ_size]; omega⟩,
+          show _ < 2*m+2+(PEqualNP.Outside.L_lib_3146.Lib3146.circ m).gates.length
+          rw [PEqualNP.Outside.L_lib_3146.Lib3146.circ_size]; omega⟩,
         fun x y => ?_⟩⟩,
-    PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ_not m, ?_⟩, fun C hC h1 => ?_⟩
-  · have hv := PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ_values m hm x y
+    PEqualNP.Outside.L_lib_3146.Lib3146.circ_not m, ?_⟩, fun C hC h1 => ?_⟩
+  · have hv := PEqualNP.Outside.L_lib_3146.Lib3146.circ_values m hm x y
     constructor
     · rw [hv.1 (m-2) (by omega)]
       apply decide_eq_decide.mpr
@@ -1618,10 +1618,10 @@ theorem PEqualNP.Outside.L_lib_3146 : (∀ m : Nat, 2 ≤ m →
     · rw [hv.2 (m-2) (by omega)]
       apply decide_eq_decide.mpr
       exact ⟨fun ⟨i, _, h⟩ => ⟨i, h⟩, fun ⟨i, h⟩ => ⟨i, by have := i.2; omega, h⟩⟩
-  · show (PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ m).gates.length = 3*m-2
-    rw [PEqualNP.Outside.L_lib_3146_aux.Lib3146.circ_size]; omega
+  · show (PEqualNP.Outside.L_lib_3146.Lib3146.circ m).gates.length = 3*m-2
+    rw [PEqualNP.Outside.L_lib_3146.Lib3146.circ_size]; omega
   · obtain ⟨hF, hRB, p, q, hpq⟩ := hC
-    have hl := PEqualNP.Outside.L_lib_3146_aux.Lib3146.lower m C hF hRB p q hpq h1
-    rw [PEqualNP.Outside.L_lib_3146_aux.Lib3146.count_eq,
-      PEqualNP.Outside.L_lib_3146_aux.Lib3146.count_eq]
+    have hl := PEqualNP.Outside.L_lib_3146.Lib3146.lower m C hF hRB p q hpq h1
+    rw [PEqualNP.Outside.L_lib_3146.Lib3146.count_eq,
+      PEqualNP.Outside.L_lib_3146.Lib3146.count_eq]
     exact hl
